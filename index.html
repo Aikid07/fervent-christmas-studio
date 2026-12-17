@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101216">
+<title>FERVENT Christmas Studio</title>
+<style>
+:root{--ink:#101216;--panel:#181b20;--line:#30343c;--muted:#a3a7ae;--cream:#f0e9dc;--red:#c62f3c;--blue:#28699a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#252c35 0,#101216 45%);color:#f5f2ec;font:15px/1.5 Inter,Arial,sans-serif}
+header{height:76px;padding:0 clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff1a;background:#101216cc;backdrop-filter:blur(12px)}
+.wordmark{font-size:23px;font-weight:950;letter-spacing:.17em}.wordmark span{color:#d53a45}
+.header-meta{font-size:11px;color:#aaa;letter-spacing:.18em;text-transform:uppercase}
+main{max-width:1480px;margin:0 auto;padding:34px clamp(16px,3vw,42px) 64px}
+.hero{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:28px}
+.kicker{color:#d64a54;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em;line-height:1;margin:9px 0 12px}
+.hero p{max-width:670px;color:#b6b8bd;margin:0}
+.tag{border:1px solid #57504b;border-radius:99px;padding:9px 14px;color:#d8d0c3;font-size:11px;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(310px,390px) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:linear-gradient(145deg,#1d2026,#15171c);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 56px #0004}
+.panel h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 15px;color:#e9e4da}
+.section{padding-bottom:17px;margin-bottom:17px;border-bottom:1px solid #ffffff12}
+.section:last-child{border:0;padding-bottom:0;margin-bottom:0}
+.label{display:block;color:#c9c6c0;font-size:12px;font-weight:650;margin:0 0 8px}
+input[type=text],select{width:100%;background:#101216;border:1px solid #3a3e46;color:#f2eee7;border-radius:9px;padding:11px 12px;font:inherit;outline:none}
+input[type=text]:focus,select:focus{border-color:#bd555b;box-shadow:0 0 0 2px #bd555b22}
+input[type=file]{width:100%;color:#aaa;font-size:12px}
+input[type=file]::file-selector-button{background:#2c3037;color:#f4efe5;border:1px solid #4b515a;border-radius:7px;padding:8px 10px;margin-right:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sample{background:#111419;border:1px solid #3c4048;border-radius:10px;padding:5px;color:#ccc;cursor:pointer;min-width:0}
+.sample.active{border-color:#d24a52;box-shadow:0 0 0 1px #d24a52}
+.sample img{width:100%;height:74px;object-fit:cover;border-radius:6px;display:block;background:#333}
+.sample span{display:block;font-size:10px;text-align:center;padding:6px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.template{background:#111419;border:1px solid #3b4048;border-radius:10px;padding:5px;color:#e8e3da;cursor:pointer;text-align:left;min-width:0}
+.template.active{border-color:#d34a52;box-shadow:0 0 0 1px #d34a52}
+.template img{width:100%;height:98px;object-fit:cover;object-position:top;border-radius:6px;display:block}
+.template strong{display:block;font-size:10px;padding:7px 3px 1px;line-height:1.2}
+.template small{display:block;color:#9fa3aa;font-size:9px;padding:0 3px 4px}
+.primary{width:100%;border:0;border-radius:10px;padding:14px;background:linear-gradient(110deg,#c92f3b,#9c2433);color:white;font-weight:900;letter-spacing:.07em;box-shadow:0 10px 24px #b62c382e;cursor:pointer}
+.secondary{background:#252a31;color:#ede8df;border:1px solid #444a54;border-radius:9px;padding:10px 12px;cursor:pointer}
+.stage{padding:18px}
+.stagebar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 1px 14px}
+.stagebar b{font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.stagebar span{font-size:11px;color:#9fa3aa}
+.canvas-wrap{min-height:470px;border:1px solid #3c414a;border-radius:13px;padding:16px;background:repeating-conic-gradient(#262a31 0% 25%,#1b1e24 0% 50%) 50%/20px 20px;display:flex;justify-content:center;align-items:center}
+canvas{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;box-shadow:0 15px 50px #0009}
+.actions{display:flex;gap:10px;margin-top:13px}.actions button{flex:1}
+.helper{font-size:11px;color:#858b94;line-height:1.5;margin-top:8px}
+.note{color:#aaa;font-size:11px;margin:15px 1px 0}
+footer{border-top:1px solid #ffffff19;padding:18px clamp(18px,4vw,56px);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#787f88;font-size:11px;letter-spacing:.06em}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stage{order:-1}.canvas-wrap{min-height:310px}.hero{display:block}.tag{display:inline-block;margin-top:16px}}
+@media(max-width:500px){header{height:64px}.header-meta{display:none}.panel{padding:15px}.template img{height:75px}.sample img{height:62px}.stage{padding:12px}.canvas-wrap{padding:8px;min-height:250px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">FER<span>V</span>ENT</div>
+  <div class="header-meta">The Original · Est. 2008 · Warrior Within</div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="kicker">Holiday campaign tool · 2026</div>
+      <h1>Christmas Studio<span style="color:#d64a54">.</span></h1>
+      <p>Build a FERVENT Christmas visual in seconds. Choose a frame, add a product photo or your own image, and export a ready-to-post design.</p>
+    </div>
+    <div class="tag">Made for the bold</div>
+  </section>
+  <div class="layout">
+    <aside class="panel">
+      <div class="section">
+        <h2>01 / Choose a frame</h2>
+        <div class="template-grid">
+          <button class="template active" data-theme="heritage"><img src="previews/01-heritage-holiday.png" alt=""><strong>Heritage Holiday</strong><small>Navy · Red · Cream</small></button>
+          <button class="template" data-theme="street"><img src="previews/02-streetwear-cut.png" alt=""><strong>Streetwear Cut</strong><small>Black · Red · Blue</small></button>
+          <button class="template" data-theme="minimal"><img src="previews/03-minimal-winter.png" alt=""><strong>Minimal Winter</strong><small>Ivory · Navy · Gold</small></button>
+        </div>
+      </div>
+      <div class="section">
+        <h2>02 / Select an image</h2>
+        <label class="label">Use one of the FERVENT product photos</label>
+        <div class="samples">
+          <button class="sample active" data-sample="sample-warrior-within.jpg"><img src="assets/sample-warrior-within.jpg" alt=""><span>Warrior Within</span></button>
+          <button class="sample" data-sample="sample-original-tee.jpg"><img src="assets/sample-original-tee.jpg" alt=""><span>Original Tee</span></button>
+          <button class="sample" data-sample="sample-front-back-detail.jpg"><img src="assets/sample-front-back-detail.jpg" alt=""><span>Front / Back</span></button>
+        </div>
+        <div class="helper">Or upload a fresh campaign, customer, or product photo.</div>
+        <div style="margin-top:10px"><input id="photoUpload" type="file" accept="image/*"></div>
+      </div>
+      <div class="section">
+        <h2>03 / Add your branding</h2>
+        <label class="label" for="logoUpload">Official FERVENT logo (optional)</label>
+        <input id="logoUpload" type="file" accept="image/*">
+        <div class="helper">Uploading the original transparent PNG keeps the logo accurate. The sample product photos already show the real garment branding.</div>
+      </div>
+      <div class="section">
+        <h2>04 / Personalise</h2>
+        <div class="grid2">
+          <div><label class="label" for="headline">Main message</label><input id="headline" type="text" maxlength="32" value="MERRY CHRISTMAS"></div>
+          <div><label class="label" for="subline">Supporting line</label><input id="subline" type="text" maxlength="52" value="FROM THE FERVENT FAMILY"></div>
+        </div>
+        <div class="grid2" style="margin-top:11px">
+          <div><label class="label" for="brandline">Brand signature</label><select id="brandline"><option>THE ORIGINAL · EST. 2008</option><option>08 FERVENT USA · WARRIOR WITHIN</option><option>FERVENT FOR LIFE</option><option>WARRIOR WITHIN</option></select></div>
+          <div><label class="label" for="format">Export format</label><select id="format"><option value="portrait">Instagram Portrait · 4:5</option><option value="story">Story / Reel · 9:16</option><option value="square">Square · 1:1</option></select></div>
+        </div>
+      </div>
+      <button class="primary" id="download">↓ &nbsp; DOWNLOAD PNG</button>
+      <div class="helper">Your images stay in this browser. This tool does not upload photos to a server.</div>
+    </aside>
+    <section class="panel stage">
+      <div class="stagebar"><b>Live preview</b><span id="dimension">1080 × 1350 px · Portrait</span></div>
+      <div class="canvas-wrap"><canvas id="canvas" width="1080" height="1350"></canvas></div>
+      <div class="actions"><button class="secondary" id="reset">Reset design</button><button class="secondary" id="openPreview">View all 3 concepts</button></div>
+      <p class="note">Design note: the original FERVENT lettering stays on your actual product photo; use the optional logo upload to add a separate official mark.</p>
+    </section>
+  </div>
+</main>
+<footer><span>FERVENT · THE ORIGINAL · EST. 2008</span><span>Warrior Within · Holiday Studio</span></footer>
+<script>
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+const photos={};let currentPhoto=null, currentLogo=null, theme='heritage', imageToken=0;
+const C={
+ heritage:{bg:'#101d2c',red:'#b72f3c',cream:'#f1e7d2',gold:'#c5a66e',blue:'#101d2c'},
+ street:{bg:'#0b0c0f',red:'#c52f3c',cream:'#f2eee7',gold:'#2b6f9e',blue:'#2b6f9e'},
+ minimal:{bg:'#eee6d8',red:'#aa3038',cream:'#fffaf0',gold:'#b28d57',blue:'#172b3f'}
+};
+function image(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src;});}
+function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+function centerText(txt,y,size,color,font='sans-serif',weight='700',spacing=0){
+  ctx.fillStyle=color;ctx.font=`${weight} ${size}px ${font}`;ctx.textBaseline='middle';
+  if(!spacing){ctx.textAlign='center';ctx.fillText(txt,canvas.width/2,y);return;}
+  const chars=[...txt],widths=chars.map(c=>ctx.measureText(c).width),total=widths.reduce((a,b)=>a+b,0)+spacing*(chars.length-1);
+  let x=(canvas.width-total)/2;ctx.textAlign='left';
+  chars.forEach((c,i)=>{ctx.fillText(c,x,y);x+=widths[i]+spacing;});
+}
+function cover(img,x,y,w,h){
+  if(!img)return;
+  const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale;
+  const sx=(img.width-sw)/2,sy=(img.height-sh)/2;
+  ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+}
+function contain(img,x,y,w,h){
+  if(!img)return;const s=Math.min(w/img.width,h/img.height),dw=img.width*s,dh=img.height*s;
+  ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+}
+function pine(x,y,flip=1,color='#24513f'){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=4;ctx.lineCap='round';
+  for(let i=0;i<5;i++){let xx=x+flip*i*14,yy=y+i*7;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx+flip*68,yy-24);ctx.stroke();
+    for(let j=0;j<3;j++){let px=xx+flip*(12+j*17),py=yy-6-j*3;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+flip*12,py-14);ctx.moveTo(px,py);ctx.lineTo(px+flip*12,py+11);ctx.stroke();}
+  }
+  ctx.restore();
+}
+function snow(count=100){
+  let seed=19;const rand=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  ctx.fillStyle=theme==='minimal'?'rgba(161,136,96,.38)':'rgba(255,247,230,.65)';
+  for(let i=0;i<count;i++){const x=20+rand()*(canvas.width-40),y=20+rand()*(canvas.height-40),r=1+rand()*2;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+}
+function frameDimensions(){
+ const f=$('format').value;canvas.width=1080;canvas.height=f==='story'?1920:f==='square'?1080:1350;
+ $('dimension').textContent=`${canvas.width} × ${canvas.height} px · ${f==='story'?'Story':f==='square'?'Square':'Portrait'}`;
+}
+function draw(){
+ const W=canvas.width,H=canvas.height,p=C[theme];
+ ctx.clearRect(0,0,W,H);ctx.fillStyle=p.bg;ctx.fillRect(0,0,W,H);
+ if(theme==='heritage'){
+   ctx.fillStyle=p.red;ctx.fillRect(0,0,W,25);ctx.fillRect(0,H-25,W,25);
+   ctx.fillStyle=p.cream;ctx.fillRect(0,25,W,9);ctx.fillRect(0,H-34,W,9);
+   ctx.fillRect(27,50,8,H-100);ctx.fillRect(W-35,50,8,H-100);
+   pine(55,70,1);pine(W-55,70,-1);
+   centerText('FERVENT HOLIDAY COLLECTION',H*.075,22,p.cream,'Arial','700',3);
+   centerText('ORIGINAL SPIRIT. FESTIVE SEASON.',H*.115,15,p.red,'Arial','600',3);
+   const ph=H*.58, top=H*.16, left=78, pw=W-156;
+   ctx.fillStyle=p.cream;rounded(left-11,top-11,pw+22,ph+22,15);ctx.fill();
+   ctx.strokeStyle=p.red;ctx.lineWidth=5;rounded(left-11,top-11,pw+22,ph+22,15);ctx.stroke();
+   ctx.save();rounded(left,top,pw,ph,8);ctx.clip();cover(currentPhoto,left,top,pw,ph);ctx.restore();
+   ctx.fillStyle='rgba(11,25,39,.88)';rounded(left+18,top+18,280,43,5);ctx.fill();
+   ctx.fillStyle=p.cream;ctx.font='700 15px Arial';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('08  /  WARRIOR WITHIN',left+34,top+40);
+   centerText($('headline').value.toUpperCase(),H*.80,Math.min(52,Math.floor(850/Math.max(10,$('headline').value.length))),p.cream,'Georgia','700');
+   centerText($('subline').value.toUpperCase(),H*.85,17,p.red,'Arial','700',2);
+   if(currentLogo)contain(currentLogo,W/2-70,H*.875,140,55);
+   centerText($('brandline').value.toUpperCase(),H*.94,14,p.cream,'Arial','700',1.7);
+ }
+ if(theme==='street'){
+   ctx.fillStyle=p.red;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W*.34,0);ctx.lineTo(W*.23,H*.09);ctx.lineTo(0,H*.13);ctx.fill();
+   ctx.fillStyle=p.blue;ctx.beginPath();ctx.moveTo(W,0);ctx.lineTo(W*.71,0);ctx.lineTo(W*.84,H*.07);ctx.lineTo(W,H*.12);ctx.fill();
+   centerText('THE ORIGINAL',H*.065,20,p.cream,'Arial','700',5);
+   centerText('FERVENT',H*.115,62,p.cream,'Arial','900',1);
+   centerText('EST. 2008',H*.165,18,p.red,'Arial','700',4);
+   const top=H*.22,ph=H*.56,left=95,pw=W-190;
+   ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=25;ctx.fillStyle='#e9e6df';ctx.fillRect(left,top,pw,ph);ctx.shadowBlur=0;
+   ctx.fillStyle=p.red;ctx.fillRect(left,top,pw,12);
+   ctx.save();ctx.beginPath();ctx.rect(left+12,top+16,pw-24,ph-32);ctx.clip();cover(currentPhoto,left+12,top+16,pw-24,ph-32);ctx.restore();
+   ctx.fillStyle=p.blue;ctx.fillRect(left,top+ph-12,pw,12);
+   centerText($('headline').value.toUpperCase(),H*.83,50,p.cream,'Arial','900',0);
+   centerText($('subline').value.toUpperCase(),H*.885,16,p.red,'Arial','700',1.2);
+   if(currentLogo)contain(currentLogo,W/2-64,H*.90,128,48);
+   centerText($('brandline').value.toUpperCase(),H*.95,14,p.blue,'Arial','700',2);
+ }
+ if(theme==='minimal'){
+   ctx.strokeStyle=p.gold;ctx.lineWidth=3;ctx.strokeRect(25,25,W-50,H-50);
+   ctx.strokeStyle=p.blue;ctx.lineWidth=1;ctx.strokeRect(43,43,W-86,H-86);
+   ctx.strokeStyle=p.gold;ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,H*.07,22,0,Math.PI*2);ctx.stroke();
+   ctx.beginPath();ctx.moveTo(W/2,H*.045);ctx.lineTo(W/2,H*.09);ctx.moveTo(W/2-12,H*.067);ctx.lineTo(W/2+12,H*.067);ctx.stroke();
+   centerText('A FERVENT CHRISTMAS',H*.12,21,p.blue,'Arial','700',4);
+   centerText('A quieter kind of statement.',H*.16,20,'#8b704c','Georgia','400');
+   const top=H*.22,ph=H*.56,left=103,pw=W-206;
+   ctx.fillStyle='#fffaf0';ctx.fillRect(left-12,top-12,pw+24,ph+24);
+   ctx.strokeStyle=p.gold;ctx.lineWidth=3;ctx.strokeRect(left-12,top-12,pw+24,ph+24);
+   ctx.save();ctx.beginPath();ctx.rect(left,top,pw,ph);ctx.clip();cover(currentPhoto,left,top,pw,ph);ctx.restore();
+   centerText($('headline').value.toUpperCase(),H*.83,Math.min(48,Math.floor(850/Math.max(10,$('headline').value.length))),p.blue,'Georgia','700');
+   ctx.strokeStyle=p.gold;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(W*.28,H*.88);ctx.lineTo(W*.72,H*.88);ctx.stroke();
+   if(currentLogo)contain(currentLogo,W/2-65,H*.89,130,48);
+   centerText($('brandline').value.toUpperCase(),H*.93,15,p.blue,'Arial','700',2);
+   centerText($('subline').value.toUpperCase(),H*.965,13,'#8b704c','Arial','600',1);
+ }
+ snow(H>1500?170:100);
+}
+async function setSample(name){
+ try{currentPhoto=await image('assets/'+name);document.querySelectorAll('.sample').forEach(b=>b.classList.toggle('active',b.dataset.sample===name));draw();}
+ catch(e){console.error('Could not load sample image',e);}
+}
+document.querySelectorAll('.template').forEach(b=>b.addEventListener('click',()=>{theme=b.dataset.theme;document.querySelectorAll('.template').forEach(x=>x.classList.toggle('active',x===b));draw();}));
+document.querySelectorAll('.sample').forEach(b=>b.addEventListener('click',()=>{$('photoUpload').value='';setSample(b.dataset.sample);}));
+$('photoUpload').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);image(url).then(im=>{currentPhoto=im;document.querySelectorAll('.sample').forEach(x=>x.classList.remove('active'));draw();});});
+$('logoUpload').addEventListener('change',e=>{const file=e.target.files[0];if(!file){currentLogo=null;draw();return;}image(URL.createObjectURL(file)).then(im=>{currentLogo=im;draw();});});
+['headline','subline','brandline'].forEach(id=>$(id).addEventListener('input',draw));
+$('format').addEventListener('change',()=>{frameDimensions();draw();});
+$('download').addEventListener('click',()=>{canvas.toBlob(blob=>{const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='fervent-christmas-frame.png';a.click();URL.revokeObjectURL(url);},'image/png');});
+$('reset').addEventListener('click',()=>{$('headline').value='MERRY CHRISTMAS';$('subline').value='FROM THE FERVENT FAMILY';$('brandline').selectedIndex=0;$('format').value='portrait';$('photoUpload').value='';$('logoUpload').value='';currentLogo=null;theme='heritage';document.querySelectorAll('.template').forEach(b=>b.classList.toggle('active',b.dataset.theme==='heritage'));frameDimensions();setSample('sample-warrior-within.jpg');});
+$('openPreview').addEventListener('click',()=>window.open('preview-board.png','_blank'));
+frameDimensions();setSample('sample-warrior-within.jpg');
+</script>
+</body>
+</html>
